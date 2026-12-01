@@ -1,106 +1,251 @@
-            h1{
-                color:rgb(54, 23, 23);
-                text-align: center;
-                font-size: 80px;
-                font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            }
-            body{
-                background-image: url("imagenes/imagen3.webp");
-                background-attachment: fixed;
-            }
-            img{
-                width: 200px;
-                height: 200px;
-            }
-            div{
-                text-align:center;
-            }
+     /* ==============================
+   ESTILOS GENERALES
+   ============================== */
 
-            .main .articles{
-                width: 68.5%;
-                margin-right: 1.5%;
-                float: left;
-                background:rgba(89, 198, 196, 0.7);
-                margin-bottom: 20px;
-            }
-            aside{
-                background:rgba(233, 88, 88, 0.3);
-                width: 28.3%;
-                float: left;
-                padding: 10px 10px;
-                margin-bottom: 20px;
-            }
-            header, .main, footer{
-                max-width: 1200px;
-                margin: 10px auto;
-                background:rgba(89, 198, 196, 0.7);
-            }
-            footer{
-                clear: both;
-                color:#fff;
-                text-align: center;
-            }
-           
-            .main .articles article
-            {
-                padding: 10px 10px;
-                margin-bottom: 20px;
-            }
-            .main .article
-            {
-                width: 68.5%;
-                margin-right: 1.5%;
-                float: left;
-                background: #fff;
-                margin-bottom: 20px;
-            }
-            footer
-            {
-                clear: both;
-                background:rgba(233, 88, 88, 0.3);
-            }
+* {
+    box-sizing: border-box;
+}
 
-           p{
-            text-align: justify;
-            font-size: 20px;
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-           }
-           h2{
-            text-align: center;
-           }
-           .pp
-           {
-            text-align: center;
-            color: black;
-           }
-          
-            /* Propiedades para el Menu*/
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-image: url("../imagenes/imagen3.webp");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 20px 10px;
+    color: rgb(54, 23, 23);
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+h2 {
+    text-align: center;
+}
+
+p {
+    text-align: justify;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+.pp {
+    text-align: center;
+    color: black;
+}
+
+/* ==============================
+   ESTRUCTURA PRINCIPAL
+   Se asume esta estructura:
+   <main class="main">
+       <section class="articles">...</section>
+       <aside>...</aside>
+   </main>
+   ============================== */
+
+header,
+.main,
+footer {
+    width: min(1200px, calc(100% - 30px));
+    margin: 10px auto;
+}
+
+header,
+.main {
+    background: rgba(89, 198, 196, 0.7);
+}
+
+.main {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 15px;
+}
+
+/* Columna de artículos */
+.main .articles {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    background: rgba(89, 198, 196, 0.7);
+}
+
+.main .articles article {
+    margin-bottom: 20px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Barra lateral */
+.main aside,
+.main > aside,
+aside {
+    flex: 0 0 28%;
+    min-width: 0;
+    margin: 0;
+    padding: 15px;
+    background: rgba(233, 88, 88, 0.3);
+    overflow-wrap: anywhere;
+}
+
+/* Compatibilidad con el selector que ya tenías */
+.main .article {
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 10px;
+    background: #fff;
+}
+
+/* ==============================
+   PIE DE PÁGINA
+   ============================== */
+
+footer {
+    clear: both;
+    padding: 15px;
+    color: #fff;
+    text-align: center;
+    background: rgba(233, 88, 88, 0.3);
+}
+
+/* ==============================
+   MENÚ DE NAVEGACIÓN
+   ============================== */
 
 nav {
-    background-color: #af5ba6; /* Fondo del menú */
-    overflow: hidden;
+    width: min(1200px, calc(100% - 30px));
+    margin: 10px auto;
+    background-color: #af5ba6;
 }
 
 .menu {
-    list-style: none; /* Quita los puntos de la lista */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
     padding: 0;
     margin: 0;
-    display: flex; /* Muestra los elementos en línea */
 }
 
 .menu li {
-    display: inline-block; /* Permite que los items se muestren en línea */
-    position: relative; /* Para el posicionamiento absoluto del submenú */
+    position: relative;
+    flex: 1 1 auto;
+    text-align: center;
 }
 
 .menu a {
-    display: block; /* Para que el enlace ocupe todo el espacio del li */
-    padding: 15px 81px;
-    text-decoration: none; /* Quita el subrayado del enlace */
-    color: white; /* Color del texto */
-    transition: background-color 0.3s ease; /* Suaviza el cambio de color al pasar el cursor */
+    display: block;
+    padding: 15px 20px;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
 }
 
 .menu a:hover {
-    background-color: #f099e3; /* Cambia el fondo al pasar el ratón */
+    background-color: #f099e3;
+}
+
+/* ==============================
+   TABLETAS Y CELULARES
+   ============================== */
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    header,
+    .main,
+    footer,
+    nav {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+    }
+
+    .main {
+        flex-direction: column;
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .main .articles,
+    .main aside,
+    .main > aside,
+    aside {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .main .articles {
+        padding: 10px;
+    }
+
+    .main aside,
+    .main > aside,
+    aside {
+        padding: 12px;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .menu li {
+        width: 100%;
+    }
+
+    .menu a {
+        padding: 12px 15px;
+    }
+}
+
+/* ==============================
+   CELULARES PEQUEÑOS
+   ============================== */
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .main {
+        padding: 8px;
+    }
+
+    .main .articles article {
+        padding: 8px;
+    }
+
+    img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+    }
 }
