@@ -258,3 +258,35 @@ nav {
     }
 }
 
+/* =================================
+   MENU MOVIL - UNA SOLA COLUMNA
+   ================================= */
+
+@media only screen and (max-width: 768px) {
+
+    body nav ul.menu {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    body nav ul.menu li {
+        display: block !important;
+        width: 100% !important;
+        flex: none !important;
+        position: relative !important;
+        text-align: center !important;
+    }
+
+    body nav ul.menu li a {
+        display: block !important;
+        width: 100% !important;
+        padding: 15px !important;
+        text-align: center !important;
+    }
+}
